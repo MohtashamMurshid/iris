@@ -7,13 +7,13 @@ Expo workspace for the Iris iPhone camera app (`@iris/mobile`).
 ## Requirements
 
 - Repository root install (`npm install` from `/`)
-- Expo SDK 57
+- Expo SDK 58
 - macOS + Xcode for iOS
 - A physical iPhone for camera development and QA
 
 Full camera capture needs a **custom development build**. Expo Go is fine for UI work, but not for the complete hardware control surface.
 
-Use the versioned Expo docs: [https://docs.expo.dev/versions/v57.0.0/](https://docs.expo.dev/versions/v57.0.0/)
+Use the versioned Expo docs: [https://docs.expo.dev/versions/v58.0.0/](https://docs.expo.dev/versions/v58.0.0/)
 
 ## Get started
 

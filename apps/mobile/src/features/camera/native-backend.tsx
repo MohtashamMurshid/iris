@@ -315,13 +315,20 @@ export function CameraBackend({
           if (photo.isRawPhoto) {
             const snapshot = ref.current?.takeSnapshot();
             if (snapshot) {
+              const file = new File(
+                Paths.cache,
+                `iris-preview-${Date.now()}.jpg`,
+              );
               try {
-                const file = new File(
-                  Paths.cache,
-                  `iris-preview-${Date.now()}.jpg`,
-                );
-                file.write(snapshot.encodeToBytes(ImageFormat.JPEG, 85));
+                await file.write(snapshot.encodeToBytes(ImageFormat.JPEG, 85));
                 thumbnailUri = file.uri;
+              } catch {
+                // Keep the RAW capture. As with a missing snapshot, the original stands in as its thumbnail.
+                try {
+                  if (file.exists) file.delete();
+                } catch {
+                  /* A leftover cache preview is harmless. */
+                }
               } finally {
                 snapshot.dispose();
               }

@@ -22,6 +22,8 @@ The newer camera chrome from main now connects to the native camera pipeline on 
 
 On September 5, 2026, lint, type checking, 45 logic tests, both web builds, the iOS JavaScript export, iOS project generation and Expo dependency checks passed. All 12 browser tests also passed against the exported production app, including the 100-capture test. Native Swift compilation and physical-iPhone QA were not run.
 
+On November 28, 2026, the app moved to Expo SDK 58 (React Native 0.88). Xcode 27's iOS 27 SDK refuses to launch apps without the UIKit scene life cycle; SDK 58's prebuild generates `SceneDelegate.swift` and the scene manifest. Every check above passed again, and `expo-doctor` reported 20/20. On macOS with Xcode 27.2, the generated project compiled in Debug and Release for the iOS 27.2 Simulator, including IrisProcessing, VisionCamera and Skia. The Release build launched to the camera permission screen without errors. The Simulator has no camera, so capture, Looks export and Photos saving were not exercised natively, and physical-iPhone QA has still not run.
+
 Run from the repository root:
 
 ```bash
@@ -46,13 +48,13 @@ cd apps/mobile
 npx expo prebuild --platform ios --no-install
 ```
 
-The local IrisProcessing module is discovered by Expo autolinking. An iOS JavaScript export validates bundling, not Swift compilation, signing or camera hardware behavior.
+The local IrisProcessing module is discovered by Expo autolinking. An iOS JavaScript export validates bundling, not Swift compilation, signing or camera hardware behavior. CI runs on Linux and does not compile the native project; build it on a Mac from the repository root with `npm run mobile:ios` (Simulator) or `npm run mobile:ios:device`.
 
 ## Required physical-device release checks
 
-This workspace runs on Linux. It cannot compile Apple frameworks, install a signed iOS app, or exercise an iPhone camera. Do not label a public iPhone release verified until these checks pass on the intended device matrix:
+A Simulator build proves the native project compiles and launches. It cannot install a signed app or exercise an iPhone camera. Do not label a public iPhone release verified until these checks pass on the intended device matrix:
 
-1. Compile the native modules with Xcode and install the development build on an iPhone. Verify both first launch and restart.
+1. Install a signed development build on an iPhone. Verify both first launch and restart.
 2. Capture 100 consecutive photographs, including manual exposure, Look processing and Photos saving. Check for duplicate, black, missing or wrongly oriented files.
 3. Compare live Looks and exports on the same display in portrait and landscape, including HEIC, JPEG and the front camera.
 4. Check actual EXIF shutter/ISO against locked values across captures and camera changes. Verify focus and white-balance locks and the reported ranges.
@@ -65,9 +67,9 @@ Focus peaking, zebras, simulated aperture, geotagging, video and Android camera 
 
 ## Dependency audit
 
-Compatible dependency updates were applied, and `xcode` uses an explicit `uuid@11.1.1` override to address its old UUID dependency while preserving its CommonJS `v4()` API. Native project generation is checked with that override.
+Compatible dependency updates were applied. The earlier `uuid@11.1.1` override for `xcode` was removed because SDK 58 uses `xcode@4.0.0`, which no longer depends on `uuid`.
 
-The remaining npm audit reports are `image-size` (and Metro dependents) and `decode-uri-component` through Expo Router’s `query-string`. The former is used by the build tool to inspect repository image assets; it is not the camera’s photo processor. The latter remains an upstream router dependency. A forced audit fix would downgrade Expo packages to incompatible SDKs. Track these advisories before public distribution; the audit is not clean. No incompatible downgrade or hidden audit exclusion is applied.
+After the SDK 58 upgrade and a regenerated lockfile, npm audit reports three moderate findings, all one `minimatch` denial-of-service advisory reached through `@expo/fingerprint`, Expo's build-time project fingerprinting tool. It does not ship in the app. npm's suggested fix is a downgrade to Expo SDK 52, which is not applied. Track the advisory until Expo updates the dependency; the audit is not clean. No hidden audit exclusion is applied.
 
 ## Merge review
 
