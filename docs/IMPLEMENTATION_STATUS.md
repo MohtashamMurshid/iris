@@ -48,7 +48,7 @@ cd apps/mobile
 npx expo prebuild --platform ios --no-install
 ```
 
-The local IrisProcessing module is discovered by Expo autolinking. An iOS JavaScript export validates bundling, not Swift compilation, signing or camera hardware behavior. CI runs on Linux and does not compile the native project; build it on a Mac with `npm run mobile:ios` (Simulator) or `npm run mobile:ios:device`.
+The local IrisProcessing module is discovered by Expo autolinking. An iOS JavaScript export validates bundling, not Swift compilation, signing or camera hardware behavior. CI runs on Linux and does not compile the native project; build it on a Mac from the repository root with `npm run mobile:ios` (Simulator) or `npm run mobile:ios:device`.
 
 ## Required physical-device release checks
 
