@@ -320,7 +320,7 @@ export function CameraBackend({
                   Paths.cache,
                   `iris-preview-${Date.now()}.jpg`,
                 );
-                file.write(snapshot.encodeToBytes(ImageFormat.JPEG, 85));
+                await file.write(snapshot.encodeToBytes(ImageFormat.JPEG, 85));
                 thumbnailUri = file.uri;
               } finally {
                 snapshot.dispose();

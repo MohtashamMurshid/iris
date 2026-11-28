@@ -28,7 +28,7 @@ npm run typecheck
 npm run build
 ```
 
-Camera work needs a physical iPhone and a custom Expo development build. See [apps/mobile/README.md](apps/mobile/README.md) and the [Expo SDK 57 docs](https://docs.expo.dev/versions/v57.0.0/).
+Camera work needs a physical iPhone and a custom Expo development build. See [apps/mobile/README.md](apps/mobile/README.md) and the [Expo SDK 58 docs](https://docs.expo.dev/versions/v58.0.0/).
 
 ## Project map
 
@@ -91,7 +91,7 @@ Avoid noisy commits like `fix stuff` or `update`.
 - TypeScript strict mode; avoid `any`
 - Put imports at the top of the file
 - Prefer existing Iris color and font tokens in `apps/mobile/src/constants/theme.ts`
-- For Expo APIs, use the versioned docs for SDK 57
+- For Expo APIs, use the versioned docs for SDK 58
 - Do not commit secrets, credentials, or local env files
 
 ## Reporting security issues

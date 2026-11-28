@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F20D2F?style=flat-square" />
   <img alt="Platform: iPhone" src="https://img.shields.io/badge/platform-iPhone-101012?style=flat-square" />
-  <img alt="Expo SDK 57" src="https://img.shields.io/badge/Expo-SDK%2057-050506?style=flat-square" />
+  <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK%2058-050506?style=flat-square" />
   <img alt="Status: In development" src="https://img.shields.io/badge/status-in%20development-98989F?style=flat-square" />
 </p>
 

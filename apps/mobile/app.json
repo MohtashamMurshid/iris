@@ -40,6 +40,7 @@
         "expo-camera",
         {
           "cameraPermission": "Allow Iris to use the camera so you can compose and take photos.",
+          "microphonePermission": false,
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": false
         }
@@ -63,7 +64,10 @@
             "photo"
           ]
         }
-      ]
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

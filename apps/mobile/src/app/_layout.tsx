@@ -10,6 +10,7 @@ import Head from "expo-router/head";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 
 import { IrisColors } from "@/constants/theme";
 
@@ -45,14 +46,17 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={irisNavigationTheme}>
-      <Head>
-        <title>Iris Camera</title>
-        <meta
-          name="description"
-          content="A private camera with manual controls and original Iris Looks."
-        />
-        <meta name="theme-color" content="#050506" />
-      </Head>
+      {/* Native Head publishes Handoff activities and alerts without a hosted origin. */}
+      {Platform.OS === "web" && (
+        <Head>
+          <title>Iris Camera</title>
+          <meta
+            name="description"
+            content="A private camera with manual controls and original Iris Looks."
+          />
+          <meta name="theme-color" content="#050506" />
+        </Head>
+      )}
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
